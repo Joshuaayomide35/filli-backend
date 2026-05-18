@@ -1,0 +1,5 @@
+{
+  "ignore": ["wa_sessions/", "*.sql"],
+  "watch": ["src/"],
+  "ext": "js,json"
+}
