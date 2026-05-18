@@ -7,16 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // ── Middleware ────────────────────────────────
-app.use(cors({
-  origin: [
-    process.env.FRONTEND_URL || "http://localhost:5173",
-    "http://localhost:3000",
-    "http://localhost:5173",
-    /\.onrender\.com$/, // allow Render preview URLs
-    /\.netlify\.app$/,  // allow Netlify previews
-  ],
-  credentials: true,
-}));
+app.use(cors());
 app.use(express.json({ limit: "5mb" }));
 
 // ── Routes ────────────────────────────────────
@@ -39,7 +30,6 @@ app.listen(PORT, async () => {
   console.log(`📡 Health: http://localhost:${PORT}/health`);
   console.log(`💬 WhatsApp: http://localhost:${PORT}/api/whatsapp/status\n`);
 
-  // Start WhatsApp connection
   try {
     await startWhatsApp();
   } catch (err) {
