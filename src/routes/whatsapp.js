@@ -19,6 +19,11 @@ router.get("/qr", (req, res) => {
   res.send(`<html><body style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:sans-serif;padding:40px"><div style="font-size:48px">📱</div><h2 style="color:#1a1a2e">Scan with Franziska's WhatsApp</h2><p style="color:#666;text-align:center">WhatsApp → <strong>⋮ Menu</strong> → <strong>Linked Devices</strong> → <strong>Link a Device</strong></p><img src="${qrBase64}" style="width:280px;height:280px;border:3px solid #ddd;border-radius:16px;padding:8px"/><p style="color:#aaa;font-size:13px;margin-top:16px">Refreshes every 5 seconds</p><meta http-equiv="refresh" content="5"></body></html>`);
 });
 
+router.get("/qr-data", (req, res) => {
+  const { qrBase64, status } = getState();
+  res.json({ status, qr: qrBase64 || null });
+});
+
 router.get("/qr-stream", (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
